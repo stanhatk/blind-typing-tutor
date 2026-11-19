@@ -21,6 +21,11 @@ const jetbrainsMono = JetBrains_Mono({
 // Read at build time, so pages stay static.
 const showAdsense = process.env.VERCEL_ENV === "production";
 
+// AdSense publisher ID loaded from environment variable.
+// Never commit real credentials.
+const ADSENSE_CLIENT_ID =
+  process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID || "ca-pub-XXXXXXXXXX";
+
 /** Metadata shared by every root layout; pages override title and description */
 export const rootMetadata: Metadata = {
   metadataBase: new URL("https://blind-typing-tutor.wordmemo.net"),
@@ -112,10 +117,10 @@ export function RootDocument({ interfaceLang, children }: RootDocumentProps) {
         />
         <link rel="manifest" href="/manifest.json" />
         <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
-        {showAdsense ? (
+        {showAdsense && ADSENSE_CLIENT_ID !== "ca-pub-XXXXXXXXXX" ? (
           <script
             async
-            src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2268903952968625"
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT_ID}`}
             crossOrigin="anonymous"
           />
         ) : null}
