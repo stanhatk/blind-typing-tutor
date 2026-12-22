@@ -44,7 +44,7 @@ function fillTemplate(
 ): { text: string; copied: boolean } {
   const source = template || fallback;
   return {
-    text: source.replace("{lang}", langName),
+    text: source.replaceAll("{lang}", langName),
     copied: source === (englishTemplate || fallback),
   };
 }
@@ -162,7 +162,9 @@ export function generatePageMetadata(options: MetadataOptions): Metadata {
           blindDescription.text,
           studyLangName
         );
-        title = titleForSameLanguageMode(blindTitle.text, t.phrases);
+        title = t.seoPracticePhrasesTitle
+          ? t.seoPracticePhrasesTitle.replace("{lang}", studyLangName)
+          : titleForSameLanguageMode(blindTitle.text, t.phrases);
         description = phraseDescription.text;
         titleCopied = blindTitle.copied;
         descriptionCopied = phraseDescription.copied;

@@ -79,6 +79,7 @@ export type TranslationKeys = {
   close: string;
   // Visible article below the trainer; {lang}, {mode}, {languages}, {layouts} are replaced at render
   articleH1: string;
+  articlePhrasesH1?: string; // Replaces articleH1 in Phrases mode where that page targets another search term
   articleIntro: string;
   articleWordsHeading: string;
   articleWordsText: string;
@@ -130,8 +131,9 @@ export type TranslationKeys = {
   seoDescriptionWords: string; // Page-specific description for Words mode (includes {lang} placeholder)
   seoDescriptionPhrases: string; // Page-specific description for Phrases mode (includes {lang} placeholder)
   seoDescriptionCustom: string; // Page-specific description for Custom mode (includes {lang} placeholder)
-  seoBlindTypingTitle: string; // High-value keyword title with "blind typing" (includes {lang} placeholder)
-  seoBlindTypingDescription: string; // High-value keyword description with "blind typing" (includes {lang} placeholder)
+  seoBlindTypingTitle: string; // Same-language title, led by the market's main search term (includes {lang} placeholder)
+  seoBlindTypingDescription: string; // Same-language description with the same term (includes {lang} placeholder)
+  seoPracticePhrasesTitle?: string; // Same-language Phrases title where it targets another search term (includes {lang} placeholder)
   mobileDesktopRequired: string;
   mobileDescription: string;
   languageNames: Record<LanguageCode, string>; // Must include all language codes

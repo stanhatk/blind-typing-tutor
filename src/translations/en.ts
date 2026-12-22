@@ -94,10 +94,10 @@ export const translations = {
     "Master touch typing with our free online blind typing tutor. Practice on 40+ keyboard layouts with real-time WPM tracking, accuracy stats, and visual keyboard. Learn typing without looking at the keyboard.",
   seoKeywords:
     "touch typing, blind typing, typing tutor, keyboard trainer, typing practice, typing speed, WPM, typing accuracy, typing trainer, online typing practice, learn touch typing, typing without looking, keyboard training, typing lessons, typing exercises",
-  seoTitleWords: "Practice Typing with Words in {lang} | Typing Tutor",
+  seoTitleWords: "{lang} Typing Practice Online — Free Typing Tutor",
   seoTitlePhrases: "Improve Typing Speed with Phrases in {lang} | Typing Tutor",
   seoTitleCustom: "Custom Typing Practice in {lang} | Typing Tutor",
-  seoDescriptionWords: "Practice touch typing with individual words in {lang}. Build muscle memory for common letter combinations and improve finger placement accuracy with our free online typing tutor.",
+  seoDescriptionWords: "Free {lang} typing practice, no sign-up. Type common {lang} words with an on-screen keyboard that shows the next key and finger, with live speed and accuracy.",
   seoDescriptionPhrases: "Improve your typing speed with common phrases in {lang}. Practice complete sentences to develop rhythm, flow, and continuous typing ability with our free online typing tutor.",
   seoDescriptionCustom: "Practice custom text typing in {lang}. Paste your own text and improve your touch typing skills with our free online typing tutor.",
   seoBlindTypingTitle: "Blind Typing Practice Online — Free {lang} Touch Typing Tutor",
