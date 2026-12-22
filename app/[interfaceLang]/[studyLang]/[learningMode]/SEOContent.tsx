@@ -112,7 +112,7 @@ export async function SEOContent({
       className="max-w-3xl mx-auto px-4 py-12 scroll-mt-20 leading-relaxed text-gray-700 dark:text-gray-300"
     >
       <h1 className="text-2xl font-bold mb-4 text-gray-900 dark:text-gray-100">
-        {t.articleH1
+        {((learningMode === "phrases" && t.articlePhrasesH1) || t.articleH1)
           .replace("{lang}", languageName(studyLang))
           .replace("{mode}", modeName(learningMode))}
       </h1>

@@ -112,7 +112,7 @@ Tailwind CSS v4 via `@tailwindcss/postcss`. Dark mode uses class selector (`.dar
 - Metadata generated in `src/utils/metadata.ts`
 - Sitemap in `app/sitemap.ts` — generates all language/mode combos
 - `SEOContent.tsx` has mode-specific visible text for search engines
-- **Keyword targeting**: Same-language words pages (`/en/en/words`, `/ru/ru/words`) use `seoBlindTypingTitle`/`seoBlindTypingDescription`. Phrases and custom on those languages keep the same keyword phrase and add the mode name so titles stay unique, and each mode uses its own meta description. Titles and descriptions that would otherwise match across interface languages get the interface language name appended. Cross-language pages use `seoTitleWords`/`seoTitlePhrases`/`seoTitleCustom` templates with `{lang}` placeholder. `/{lang}` permanently redirects to `/{lang}/{lang}/words`.
+- **Keyword targeting**: Same-language words pages (`/en/en/words`, `/ru/ru/words`) use `seoBlindTypingTitle`/`seoBlindTypingDescription`, which lead with what people in that market search for (e.g. "клавіатурний тренажер", "10-Finger-Schreiben üben", "タイピング練習"), not a literal translation of "blind typing". Phrases and custom on those languages keep the same keyword phrase and add the mode name so titles stay unique (Chinese phrases has its own `seoPracticePhrasesTitle`, aimed at 打字练习), and each mode uses its own meta description. Titles and descriptions that would otherwise match across interface languages get the interface language name appended. Cross-language pages use `seoTitleWords`/`seoTitlePhrases`/`seoTitleCustom` templates with `{lang}` placeholder. `/{lang}` permanently redirects to `/{lang}/{lang}/words`.
 
 ### Practice content
 

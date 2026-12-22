@@ -203,8 +203,15 @@ export const GUIDES: Guide[] = [
       "Learn to type without looking at the keyboard: home row position, which finger presses which key, a four-week practice plan and free blind typing exercises.",
     h1: "How to learn touch typing",
     intro:
-      "Touch typing, also called blind typing, means typing with all ten fingers without looking at the keyboard. Your eyes stay on the text, so you notice mistakes sooner and lose less time moving between the screen and your hands. This guide covers the home row on a QWERTY keyboard, which finger presses which key, and a simple plan for the first four weeks.",
+      "This guide explains what touch typing is and how to learn it. It covers the home row on a QWERTY keyboard, which finger presses which key, and a simple plan for the first four weeks.",
     sections: [
+      {
+        heading: "What is touch typing?",
+        paragraphs: [
+          "Touch typing, also called blind typing, means typing with all ten fingers without looking at the keyboard. Each finger starts from a fixed place on the home row and always presses the same keys, so your hands find every letter from memory.",
+          "People who hunt and peck look for each key and usually type with two to four fingers. With touch typing your eyes stay on the text, so you notice mistakes sooner and lose less time moving between the screen and your hands.",
+        ],
+      },
       {
         heading: "Start from the home row",
         paragraphs: [
@@ -246,7 +253,7 @@ export const GUIDES: Guide[] = [
       },
     ],
     fingerTable: {
-      afterSection: 1,
+      afterSection: 2,
       finger: "Finger",
       keys: "Keys",
       fingerNames: [
