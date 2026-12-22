@@ -63,9 +63,8 @@ export function AppContent({ params }: AppContentProps) {
 
   return (
     <div
-      className={`min-h-screen flex flex-col transition-colors duration-300 ${settings.darkMode ? "dark:bg-gray-900" : "bg-gray-50"
-        }`}
-      suppressHydrationWarning
+      data-testid="app-root"
+      className="min-h-screen flex flex-col transition-colors duration-300 bg-gray-50 dark:bg-gray-900"
     >
       <Header
         title={t.title}

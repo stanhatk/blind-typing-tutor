@@ -74,6 +74,26 @@ test("shows the screenshot of the current theme", async ({ page }) => {
   await expect(page.locator('[data-testid="screenshot-light"]')).toBeHidden();
 });
 
+test("dark theme has no light flash while the page loads", async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem("darkMode", "true");
+    const seen = new Set<string>();
+    Object.assign(window, { seenBackgrounds: seen });
+    const sample = () => {
+      const root = document.querySelector('[data-testid="app-root"]');
+      if (root) seen.add(getComputedStyle(root).backgroundColor);
+      requestAnimationFrame(sample);
+    };
+    sample();
+  });
+  await openTrainer(page);
+  await page.waitForTimeout(500); // Longer than the color transition
+  const backgrounds = await page.evaluate(() => [
+    ...(window as unknown as { seenBackgrounds: Set<string> }).seenBackgrounds,
+  ]);
+  expect(backgrounds).toHaveLength(1);
+});
+
 test.describe("Problem report form", () => {
   test("sends the message with details, without the practiced text", async ({ page }) => {
     let sent: Record<string, string> = {};
