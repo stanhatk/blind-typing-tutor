@@ -9,6 +9,8 @@ import {
   LEARNING_LANGUAGE_OPTIONS,
 } from "@/config/constants";
 import { generatePageMetadata } from "@/utils/metadata";
+import { ReportDialog } from "@/components/ReportDialog";
+import { getReportLabels } from "@/utils/reportLabels";
 import { translations, type InterfaceLanguage } from "@/translations";
 
 const CONTENT_TYPES: ContentType[] = ["words", "phrases", "custom"];
@@ -197,6 +199,8 @@ export default async function LearningModePage({ params }: PageProps) {
         <a href="/privacy" className="hover:underline">
           {t.privacyAndContact}
         </a>
+        {" · "}
+        <ReportDialog labels={getReportLabels(t)} variant="link" />
       </footer>
     </>
   );

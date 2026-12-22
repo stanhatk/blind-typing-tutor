@@ -40,6 +40,12 @@ import { bnBdLayout } from './bn-bd';
 import { faIrLayout } from './fa-ir';
 import { urPkLayout } from './ur-pk';
 import { taInLayout } from './ta-in';
+import { beByLayout } from './be-by';
+import { kyKgLayout } from './ky-kg';
+import { hyAmLayout } from './hy-am';
+import { azAzLayout } from './az-az';
+import { mkMkLayout } from './mk-mk';
+import { kaGeLayout } from './ka-ge';
 
 /**
  * Central registry of all keyboard layouts
@@ -104,6 +110,12 @@ const layouts = new Map<KeyboardLayoutId, KeyboardLayout>([
   ['fa-ir', faIrLayout],
   ['ur-pk', urPkLayout],
   ['ta-in', taInLayout],
+  ['be-by', beByLayout],
+  ['ky-kg', kyKgLayout],
+  ['hy-am', hyAmLayout],
+  ['az-az', azAzLayout],
+  ['mk-mk', mkMkLayout],
+  ['ka-ge', kaGeLayout],
 ]);
 
 /**
@@ -151,6 +163,7 @@ const FALLBACK_LAYOUTS: Partial<Record<LanguageCode, KeyboardLayoutId[]>> = {
   ms: ['en-us'],
   sw: ['en-us'],
   tl: ['en-us'],
+  uz: ['en-us'], // Latin script; Microsoft's Uzbek layout is Cyrillic
 };
 
 /**
@@ -187,5 +200,6 @@ export {
   plPlLayout, csCzLayout, huHuLayout, roRoLayout, elGrLayout,
   heIlLayout, ruRuLayout, jaJpLayout, koKrLayout, zhCnLayout,
   arSaLayout, hiInLayout, thThLayout, viVnLayout,
-  hrHrLayout, skSkLayout, ltLtLayout, lvLvLayout, etEeLayout, bgBgLayout, srRsLayout, kkKzLayout, bnBdLayout, faIrLayout, urPkLayout, taInLayout
+  hrHrLayout, skSkLayout, ltLtLayout, lvLvLayout, etEeLayout, bgBgLayout, srRsLayout, kkKzLayout, bnBdLayout, faIrLayout, urPkLayout, taInLayout,
+  beByLayout, kyKgLayout, hyAmLayout, azAzLayout, mkMkLayout, kaGeLayout
 };

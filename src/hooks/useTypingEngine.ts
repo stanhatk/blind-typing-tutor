@@ -8,7 +8,8 @@ import { getPracticeLayout } from "../utils/practiceLayout";
 import { emulateKeyPress } from "../utils/layoutEmulation";
 import { soundManager } from "../utils/SoundManager";
 import { getStorageItem, setStorageItem } from "../utils/storage";
-import { trackPracticeStart, trackTextComplete } from "../utils/analytics";
+import { trackDailyGoalReached, trackPracticeStart, trackTextComplete } from "../utils/analytics";
+import { getProgress, recordPractice, type Progress } from "../utils/progress";
 import { charsMatch, scoreInput } from "../utils/typedText";
 
 interface TypingEngineProps {
@@ -43,6 +44,16 @@ export function useTypingEngine({ mode, language, correctionMode, layoutId, comp
   const [wpm, setWpm] = useState(0);
   const [accuracy, setAccuracy] = useState(100);
   const [lastPressedKey, setLastPressedKey] = useState<string | null>(null);
+
+  // Daily goal, read after mount: the server does not know it
+  const [progress, setProgress] = useState<Progress | null>(null);
+  useEffect(() => {
+    const refresh = () => setProgress(getProgress());
+    refresh();
+    // A tab left open overnight, or practice in another tab
+    window.addEventListener("focus", refresh);
+    return () => window.removeEventListener("focus", refresh);
+  }, []);
 
   // Generator, created once the language's content has loaded. A generator
   // for a previous language is ignored while the next one loads.
@@ -101,7 +112,7 @@ export function useTypingEngine({ mode, language, correctionMode, layoutId, comp
     setWpm(0);
     setAccuracy(100);
     // Defer focus to ensure DOM is ready
-    setTimeout(() => inputRef.current?.focus(), 0);
+    setTimeout(() => inputRef.current?.focus({ preventScroll: true }), 0);
   }, [mode, generator, complexity]);
 
   // Initialize text when mode or language changes
@@ -187,12 +198,16 @@ export function useTypingEngine({ mode, language, correctionMode, layoutId, comp
       setInput(accepted);
       if (accepted.length === text.length) {
         const durationSec = startTime ? (Date.now() - startTime) / 1000 : 0;
-        trackTextComplete(analyticsContext, {
+        const result = {
           wpm: durationSec > 0 ? newTotal / 5 / (durationSec / 60) : 0,
           accuracy: Math.max(0, ((newTotal - newErrors) / newTotal) * 100),
           chars: text.length,
           durationSec,
-        });
+        };
+        trackTextComplete(analyticsContext, result);
+        const { progress: newProgress, goalJustReached } = recordPractice(result);
+        setProgress(newProgress);
+        if (goalJustReached) trackDailyGoalReached(newProgress.streak);
         if (completionTimeoutRef.current) clearTimeout(completionTimeoutRef.current);
         completionTimeoutRef.current = setTimeout(() => {
           generateText();
@@ -224,8 +239,8 @@ export function useTypingEngine({ mode, language, correctionMode, layoutId, comp
   const emulatedDeadMarkRef = useRef<string | null>(null);
 
   // Typing without the practice layout installed: see emulateKeyPress
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.nativeEvent.isComposing || e.metaKey || (e.ctrlKey && !e.altKey)) return;
+  const handleKeyDown = (e: KeyboardEvent) => {
+    if (e.isComposing || e.metaKey || (e.ctrlKey && !e.altKey)) return;
     const value = pendingValue ?? input;
     const result = emulateKeyPress({
       practiceLayout,
@@ -273,7 +288,7 @@ export function useTypingEngine({ mode, language, correctionMode, layoutId, comp
       setWpm(0);
       setAccuracy(100);
       setInput("");
-      setTimeout(() => inputRef.current?.focus(), 100);
+      setTimeout(() => inputRef.current?.focus({ preventScroll: true }), 100);
     }
   };
 
@@ -309,7 +324,7 @@ export function useTypingEngine({ mode, language, correctionMode, layoutId, comp
 
   return {
     text, hints, input, setInput, inputRef,
-    startTime, errors, totalTyped, wpm, accuracy,
+    startTime, errors, totalTyped, wpm, accuracy, progress,
     lastPressedKey, deadKeyPending,
     practiceLayoutId: practiceLayout.id,
     inputValue: pendingValue ?? input,

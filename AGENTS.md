@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-Touch typing tutor built with **Next.js 15 (App Router)**, **React 19**, **TypeScript**, **Tailwind CSS v4**. Supports 29 interface languages, 41 keyboard layouts, and 45 learning languages.
+Touch typing tutor built with **Next.js 15 (App Router)**, **React 19**, **TypeScript**, **Tailwind CSS v4**. Supports 30 interface languages, 47 keyboard layouts, and 52 learning languages.
 
 **Live**: https://blind-typing-tutor.wordmemo.net  
 **Package manager**: yarn classic 1.22.22
@@ -47,12 +47,15 @@ Root `/` redirects to `/{browser-lang}/{browser-lang}/words`.
 | `src/components/Keyboard.tsx` | Virtual keyboard display |
 | `src/hooks/useAppSettings.ts` | All app state + localStorage + URL sync |
 | `src/config/constants.ts` | Language/layout options, validation |
-| `src/config/layouts/` | 41 keyboard layout definitions; new ones are converted from Microsoft KLC files with `scripts/klc-to-layout.cjs` |
-| `src/translations/` | 29 language files + `types.ts` + `index.ts` |
+| `src/config/layouts/` | 47 keyboard layout definitions; new ones are converted from Microsoft KLC files with `scripts/klc-to-layout.cjs` |
+| `src/translations/` | 30 language files + `types.ts` + `index.ts` |
 | `src/words/` | Word lists per language, built by `scripts/build-word-lists.cjs`; `index.ts` loads one language on demand |
 | `src/phrases/` | 100 everyday sentences per language for Phrases mode (ja/zh also have generated romanization tokens) |
 | `src/utils/keyStrokes.ts` | Which keys type a character (dead keys, AltGr, Hangul jamo, tone keys); shared by the keyboard and tests |
 | `src/utils/complexity.ts` | Words mode complexity: letters, short words, long words |
+| `src/utils/progress.ts` | Daily goal: minutes today, days in a row, best speed (localStorage only) |
+| `src/guides/index.ts` | "How to learn touch typing" guides (de, ru, en, uk, zh), one per interface language |
+| `src/components/ReportDialog.tsx`, `app/api/report/route.ts` | Problem report form and the endpoint that forwards it to Telegram |
 | `src/types/keyboard.ts` | `KeyboardLayoutId`, `LanguageCode` types |
 
 ### State management
@@ -72,17 +75,27 @@ Tailwind CSS v4 via `@tailwindcss/postcss`. Dark mode uses class selector (`.dar
 - **`tailwind.config.js`** — references `./index.html` (Vite convention). Actual Tailwind config is via `@tailwindcss/postcss` in `postcss.config.js`.
 - **`legacy_v1/`** — old webpack-based version, ignore entirely.
 
+### Typing input focus
+
+- The hidden typing input is at the top of the page. Always focus it with `focus({ preventScroll: true })` and never refocus it on blur: that scrolled the page to the top and swallowed clicks on links below the trainer.
+- `TypingDisplay.tsx` catches character keys typed elsewhere. Its window listener must stay attached across renders (see the comment there).
+
+### Problem reports
+
+- Needs `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` (server only, never `NEXT_PUBLIC_`). Without them the endpoint answers 503 and the form offers GitHub Issues.
+- Reports must never include practiced or custom text; the privacy page says so.
+
 ### Translation system
 
 - Type-safe: `TranslationKeys` in `src/translations/types.ts` defines required keys.
-- **29 translation files** must all implement every key — TypeScript enforces this at build.
+- **30 translation files** must all implement every key — TypeScript enforces this at build.
 - Each file in `src/translations/` exports a `translations` object.
 - Also a `languageNames` record mapping every `LanguageCode` to its localized name.
 
 ### Adding new translation keys
 
 1. Add key to `TranslationKeys` in `src/translations/types.ts`
-2. Add to **all 29** files in `src/translations/`
+2. Add to **all 30** files in `src/translations/`
 3. Page-specific SEO titles/descriptions use `{lang}` placeholder (replaced with study language name at runtime)
 4. Run `yarn build` to verify TypeScript catches missing keys
 
@@ -109,7 +122,7 @@ Tailwind CSS v4 via `@tailwindcss/postcss`. Dark mode uses class selector (`.dar
 
 ### E2E tests
 
-- Playwright tests in `e2e/app.spec.ts`
+- Playwright tests in `e2e/app.spec.ts`; `e2e/features.spec.ts` covers scrolling and focus, the report form and endpoint, and the daily goal
 - Tests auto-start dev server via `webServer` config
 - Firefox gets longer timeouts (30s vs 10s)
 - Tests use `[data-testid="..."]` selectors

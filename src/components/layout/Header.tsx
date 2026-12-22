@@ -12,11 +12,11 @@ import {
 } from "lucide-react";
 import type { InterfaceLanguage } from "../../translations";
 import type { ContentType } from "../../utils/url";
+import { ReportDialog, type ReportLabels } from "../ReportDialog";
 
 interface HeaderProps {
   title: string;
-  reportIssue: string;
-  reportIssueTitle: string;
+  reportLabels: ReportLabels;
   support: string;
   supportTitle: string;
   interfaceLanguageLabel: string;
@@ -37,6 +37,7 @@ interface HeaderProps {
 
 export const Header: React.FC<HeaderProps> = ({
   title,
+  reportLabels,
   support,
   supportTitle,
   interfaceLanguageLabel,
@@ -53,7 +54,7 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <>
       <header className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md shadow-sm px-6 py-4 flex justify-between items-center fixed w-full top-0 z-50 transition-colors duration-300">
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2">
           {/* Brand, not the page heading: the article below the trainer has the H1 */}
           <div
             data-testid="app-title"
@@ -71,6 +72,7 @@ export const Header: React.FC<HeaderProps> = ({
           >
             <Info size={20} />
           </a>
+          <ReportDialog labels={reportLabels} variant="icon" />
         </div>
 
         <div className="flex items-center gap-3">

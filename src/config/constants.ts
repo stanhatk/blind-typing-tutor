@@ -10,6 +10,7 @@ import type { InterfaceLanguage } from "../translations";
  * Used for canonical URLs, sitemap generation, and metadata
  */
 export const BASE_URL = "https://blind-typing-tutor.wordmemo.net";
+export const GITHUB_ISSUES_URL = "https://github.com/stanhatk/blind-typing-tutor/issues";
 
 // ============================================================================
 // Language Validation
@@ -46,6 +47,7 @@ export const VALID_INTERFACE_LANGUAGES: readonly InterfaceLanguage[] = [
   "vi",
   "id",
   "ms",
+  "kk",
 ] as const;
 
 export const VALID_LEARNING_LANGUAGES: readonly LanguageCode[] = [
@@ -94,6 +96,13 @@ export const VALID_LEARNING_LANGUAGES: readonly LanguageCode[] = [
   "ta",
   "sw",
   "tl",
+  "be",
+  "ky",
+  "hy",
+  "az",
+  "uz",
+  "mk",
+  "ka",
 ] as const;
 
 // Type guard functions for safe type narrowing
@@ -178,6 +187,12 @@ export const POPULAR_LAYOUT_IDS: KeyboardLayoutId[] = [
   "fa-ir",
   "ur-pk",
   "ta-in",
+  "be-by",
+  "ky-kg",
+  "hy-am",
+  "az-az",
+  "mk-mk",
+  "ka-ge",
 ];
 
 // ============================================================================
@@ -238,6 +253,13 @@ export const LEARNING_LANGUAGE_OPTIONS: {
     { code: "ta", name: "தமிழ்", flag: "🇮🇳" },
     { code: "sw", name: "Kiswahili", flag: "🇰🇪" },
     { code: "tl", name: "Filipino", flag: "🇵🇭" },
+    { code: "be", name: "Беларуская", flag: "🇧🇾" },
+    { code: "ky", name: "Кыргызча", flag: "🇰🇬" },
+    { code: "hy", name: "Հայերեն", flag: "🇦🇲" },
+    { code: "az", name: "Azərbaycanca", flag: "🇦🇿" },
+    { code: "uz", name: "Oʻzbekcha", flag: "🇺🇿" },
+    { code: "mk", name: "Македонски", flag: "🇲🇰" },
+    { code: "ka", name: "ქართული", flag: "🇬🇪" },
   ];
 
 /**
@@ -278,4 +300,5 @@ export const INTERFACE_LANGUAGE_OPTIONS: {
     { code: "vi", name: "Tiếng Việt", flag: "🇻🇳" },
     { code: "id", name: "Bahasa Indonesia", flag: "🇮🇩" },
     { code: "ms", name: "Bahasa Melayu", flag: "🇲🇾" },
+    { code: "kk", name: "Қазақша", flag: "🇰🇿" },
   ];

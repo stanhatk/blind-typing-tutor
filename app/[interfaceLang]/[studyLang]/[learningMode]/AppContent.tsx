@@ -6,6 +6,7 @@ import { getAllLayouts } from "@/config/layouts";
 import { translations } from "@/translations";
 import { useAppSettings } from "@/hooks/useAppSettings";
 import { buildUrlPath } from "@/utils/url";
+import { getReportLabels } from "@/utils/reportLabels";
 import { useIsMobile } from "@/hooks/useIsMobile";
 import { Header } from "@/components/layout/Header";
 import { MobileNotice } from "@/components/layout/MobileNotice";
@@ -68,8 +69,7 @@ export function AppContent({ params }: AppContentProps) {
     >
       <Header
         title={t.title}
-        reportIssue={t.reportIssue}
-        reportIssueTitle={t.reportIssueTitle}
+        reportLabels={getReportLabels(t)}
         support={t.support}
         supportTitle={t.supportTitle}
         interfaceLanguageLabel={t.interfaceLanguage}

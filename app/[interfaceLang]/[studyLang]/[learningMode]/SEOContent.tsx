@@ -118,14 +118,21 @@ export async function SEOContent({
       </h1>
       <p className="mb-4">{t.articleIntro}</p>
       <figure className="mb-6">
-        <Image
-          src="/screenshot-light.png"
-          alt={t.articleFeatureKeyboard}
-          width={2400}
-          height={1262}
-          sizes="(max-width: 768px) 100vw, 768px"
-          className="w-full h-auto rounded-lg border border-gray-200 dark:border-gray-700"
-        />
+        {/* One per theme; the hidden one is lazy, so it is never downloaded */}
+        {(["light", "dark"] as const).map((theme) => (
+          <Image
+            key={theme}
+            data-testid={`screenshot-${theme}`}
+            src={`/screenshot-${theme}.png`}
+            alt={t.articleFeatureKeyboard}
+            width={2400}
+            height={1262}
+            sizes="(max-width: 768px) 100vw, 768px"
+            className={`w-full h-auto rounded-lg border border-gray-200 dark:border-gray-700 ${
+              theme === "light" ? "dark:hidden" : "hidden dark:block"
+            }`}
+          />
+        ))}
         <figcaption className="mt-2 text-sm text-center">
           {t.articleFeatureKeyboard}
         </figcaption>
@@ -215,6 +222,23 @@ export async function SEOContent({
           {t.factSourceLink}
         </a>
       </p>
+
+      {interfaceLang === "zh" && studyLang === "zh" && learningMode === "words" && (
+        <section>
+          <h2 className={h2}>中文盲打练习方法</h2>
+          <p>先选择中文练习，按照屏幕提示输入拼音字母。注意观察按键和手指提示，先练习准确率，再逐渐提高速度。</p>
+          <ol className="list-decimal pl-6 my-4">
+            <li>从短词开始，查看每个词的拼音提示。</li>
+            <li>尽量不看键盘，留意练习中的错误。</li>
+            <li>练习结束后查看速度和准确率，每天重复短时间练习。</li>
+          </ol>
+          <p>
+            <a href="https://www.wordmemo.net/en/blind-typing-tutor" className="underline hover:no-underline">
+              了解 Wordmemo 打字练习工具（英文）
+            </a>
+          </p>
+        </section>
+      )}
 
       <h2 className={h2}>{t.faqHeading}</h2>
       {FAQ.map((n) => (

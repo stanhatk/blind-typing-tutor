@@ -105,3 +105,21 @@ export const trackTextComplete = (
     });
   }
 };
+
+/**
+ * A problem report was sent (nothing about its content)
+ */
+export const trackReportSent = () => {
+  if (typeof window !== "undefined" && window.gtag) {
+    window.gtag("event", "report_sent", {});
+  }
+};
+
+/**
+ * The daily practice goal was completed; at most once a day
+ */
+export const trackDailyGoalReached = (streakDays: number) => {
+  if (typeof window !== "undefined" && window.gtag) {
+    window.gtag("event", "daily_goal_reached", { streak_days: streakDays });
+  }
+};

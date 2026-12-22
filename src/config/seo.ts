@@ -6,7 +6,7 @@ export const POPULAR_CROSS_LANGUAGE: Record<string, string[]> = {
   fr: ["en", "es", "de", "it"],
   de: ["en", "fr", "es"],
   pt: ["en", "es"],
-  ru: ["en", "de", "fr", "kk"],
+  ru: ["en", "de", "fr", "kk", "be", "ky"],
   zh: ["en"],
   ja: ["en"],
   ko: ["en"],
@@ -30,6 +30,7 @@ export const POPULAR_CROSS_LANGUAGE: Record<string, string[]> = {
   vi: ["en"],
   id: ["en", "ms"],
   ms: ["en", "id"],
+  kk: ["ru", "en"],
 };
 
 /**

@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import { BASE_URL } from "@/config/constants";
-
-const GITHUB_URL = "https://github.com/stanhatk/blind-typing-tutor";
+import { BASE_URL, GITHUB_ISSUES_URL } from "@/config/constants";
 
 export const metadata: Metadata = {
   title: "Privacy Policy & Contact | Blind Typing Tutor",
@@ -26,7 +24,7 @@ export default function PrivacyPage() {
       <p className="mb-4">
         Blind Typing Tutor is a free touch typing trainer made by Stanislav
         Khatko as part of WordMemo. There are no accounts, and nothing you type
-        is sent to a server.
+        while practicing is sent to a server.
       </p>
 
       <h2 className="text-xl font-semibold mt-8 mb-3 text-gray-900 dark:text-white">
@@ -34,7 +32,8 @@ export default function PrivacyPage() {
       </h2>
       <p className="mb-4">
         Your settings (interface language, practice language, keyboard layout,
-        display options) and any custom text you paste are saved in your
+        display options), your practice progress (time practiced today, days in a
+        row, best speed) and any custom text you paste are saved in your
         browser&apos;s local storage so they are there next time. They never
         leave your device. Clearing your browser data removes them.
       </p>
@@ -45,8 +44,8 @@ export default function PrivacyPage() {
       <p className="mb-4">
         We use Google Analytics 4 to count visits and see which languages,
         layouts and practice modes are used. It records page views, setting
-        changes, and when you start and finish a practice text, never the text
-        you type. Google Analytics sets cookies and
+        changes, when you start and finish a practice text, when you reach the
+        daily goal and when you send a problem report, never the text you type. Google Analytics sets cookies and
         processes your IP address; see{" "}
         <a
           href="https://policies.google.com/technologies/partner-sites"
@@ -55,6 +54,17 @@ export default function PrivacyPage() {
           how Google uses data from sites that use its services
         </a>
         .
+      </p>
+
+      <h2 className="text-xl font-semibold mt-8 mb-3 text-gray-900 dark:text-white">
+        Problem reports
+      </h2>
+      <p className="mb-4">
+        If you use the report form, your message, the contact details you
+        choose to add, and the page, keyboard layout, theme and browser shown in
+        the form are sent through our server to the author&apos;s private chat
+        on Telegram. They are used only to fix the problem and to reply to you.
+        To have a report deleted, contact the author as described below.
       </p>
 
       <h2 className="text-xl font-semibold mt-8 mb-3 text-gray-900 dark:text-white">
@@ -114,9 +124,10 @@ export default function PrivacyPage() {
         Contact
       </h2>
       <p className="mb-4">
-        For questions, bug reports or data requests, open an issue on{" "}
+        For questions, bug reports or data requests, use the report button at
+        the top of any practice page, or open a public issue on{" "}
         <a
-          href={`${GITHUB_URL}/issues`}
+          href={GITHUB_ISSUES_URL}
           className="text-indigo-600 dark:text-indigo-400 hover:underline"
         >
           GitHub

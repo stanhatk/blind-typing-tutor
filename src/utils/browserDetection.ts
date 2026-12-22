@@ -79,6 +79,12 @@ export function detectKeyboardLayout(): string {
     'fa': 'fa-ir',
     'ur': 'ur-pk',
     'ta': 'ta-in',
+    'be': 'be-by',
+    'ky': 'ky-kg',
+    'hy': 'hy-am',
+    'az': 'az-az',
+    'mk': 'mk-mk',
+    'ka': 'ka-ge',
     'ca': 'es-es',
     default: 'en-us',
   });
@@ -133,6 +139,7 @@ export function detectInterfaceLanguage(): string {
     'vi': 'vi',
     'id': 'id',
     'ms': 'ms',
+    'kk': 'kk',
     default: 'en',
   });
 }
