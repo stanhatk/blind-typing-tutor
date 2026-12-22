@@ -6,7 +6,7 @@
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.9-blue)
 ![React](https://img.shields.io/badge/React-19.2-blue)
-![Vite](https://img.shields.io/badge/Vite-7.2-purple)
+![Next.js](https://img.shields.io/badge/Next.js-15-black)
 
 A modern, feature-rich touch typing tutor application built with React and TypeScript. Master keyboard typing with real-time feedback, multiple keyboard layouts, and comprehensive statistics.
 
@@ -16,15 +16,15 @@ A modern, feature-rich touch typing tutor application built with React and TypeS
 
 ## 📖 About
 
-Blind Typing Tutor is a free, open-source web application designed to help users learn and improve their touch typing skills. The application supports 28+ keyboard layouts, 8 learning languages, and 29 interface languages, making it accessible to users worldwide.
+Blind Typing Tutor is a free, open-source web application designed to help users learn and improve their touch typing skills. The application supports 47 keyboard layouts, 52 practice languages, and 30 interface languages, making it accessible to users worldwide.
 
 ### Why Blind Typing Tutor?
 
-- **Free & Open Source** - No ads, no tracking, completely free
-- **Multi-Language Support** - Learn typing in 8 languages with 29 interface languages
+- **Free & Open Source** - No sign-up. The hosted version is funded by ads and uses Google Analytics; see the [privacy policy](https://blind-typing-tutor.wordmemo.net/privacy)
+- **Multi-Language Support** - Practice typing in 52 languages with 30 interface languages
 - **Multiple Keyboard Layouts** - Support for QWERTY, QWERTZ, AZERTY, and more
 - **Real-Time Feedback** - Instant visual and audio feedback on your typing
-- **Comprehensive Statistics** - Track WPM, accuracy, and errors
+- **Statistics and Daily Goal** - Track WPM, accuracy, errors, minutes practiced today and days in a row
 - **Modern UI** - Beautiful, responsive design with dark mode support
 - **Accessible** - Works on all modern browsers, no installation required
 
@@ -33,8 +33,8 @@ Blind Typing Tutor is a free, open-source web application designed to help users
 ### 🎯 Core Features
 
 - **Three Learning Modes**
-  - Practice Mode - Random words for continuous practice
-  - Beginner Mode - Repeated words for muscle memory
+  - Words - Letters, short words or long words
+  - Phrases - Everyday sentences
   - Custom Mode - Practice with your own text
 
 - **Real-Time Statistics**
@@ -55,7 +55,7 @@ Blind Typing Tutor is a free, open-source web application designed to help users
 
 ### 🌍 Internationalization
 
-- **28+ Keyboard Layouts** including:
+- **47 Keyboard Layouts** including:
   - English (US, UK)
   - German (QWERTZ)
   - French (AZERTY)
@@ -65,17 +65,14 @@ Blind Typing Tutor is a free, open-source web application designed to help users
   - Japanese, Korean, Chinese
   - And many more...
 
-- **8 Learning Languages** with word lists:
-  - English, Ukrainian, Turkish
-  - German, French, Spanish
-  - Portuguese, Russian
+- **52 Practice Languages**, each with about 1,000 common words and 100 everyday sentences
 
-- **29 Interface Languages** for UI localization
+- **30 Interface Languages** for UI localization
 
 ### 🎨 User Experience
 
 - Dark/Light mode toggle
-- Responsive design (mobile-friendly)
+- Responsive design (a physical keyboard is needed to practice)
 - Auto-advance to next phrase
 - Correction mode (prevents typing errors)
 - Customizable settings
@@ -85,7 +82,7 @@ Blind Typing Tutor is a free, open-source web application designed to help users
 
 ### Prerequisites
 
-- Node.js 18+ and npm/pnpm/yarn
+- Node.js 20+ and yarn
 - Modern web browser (Chrome, Firefox, Safari, Edge)
 
 ### Quick Start
@@ -93,40 +90,36 @@ Blind Typing Tutor is a free, open-source web application designed to help users
 1. **Clone the repository**
 
    ```bash
-   git clone https://github.com/stanislavkhatko/blind-typing-tutor.git
+   git clone https://github.com/stanhatk/blind-typing-tutor.git
    cd blind-typing-tutor
    ```
 
 2. **Install dependencies**
 
    ```bash
-   npm install
-   # or
-   pnpm install
-   # or
    yarn install
    ```
 
 3. **Start development server**
 
    ```bash
-   npm run dev
+   yarn dev
    ```
 
 4. **Open in browser**
 
    ```
-   http://localhost:5173
+   http://localhost:3000
    ```
 
 ### Build for Production
 
 ```bash
 # Build the project
-npm run build
+yarn build
 
-# Preview production build
-npm run preview
+# Run the production build
+yarn start
 ```
 
 ## 📚 Usage
@@ -148,6 +141,10 @@ npm run preview
 - **Sound Feedback** - Enable/disable typing sounds
 - **Custom Text** - Practice with your own text in Custom mode
 
+### Problem reports (optional)
+
+The report form sends messages to a Telegram chat. Set `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` on the server to enable it; without them the form points to GitHub Issues.
+
 ### Keyboard Shortcuts
 
 - Type directly to start practicing
@@ -159,13 +156,13 @@ npm run preview
 
 ```bash
 # Run all tests
-npm run test:e2e
+yarn test:e2e
 
 # Run tests in UI mode (interactive)
-npm run test:e2e:ui
+yarn test:e2e:ui
 
 # Run tests in headed mode (see browser)
-npm run test:e2e:headed
+yarn test:e2e:headed
 
 # Run tests for specific browser
 npx playwright test --project=chromium
@@ -185,31 +182,26 @@ npx playwright install
 
 ```
 blind-typing-tutor/
+├── app/                 # Next.js routes, metadata, sitemap, report endpoint
 ├── src/
-│   ├── components/       # React components
-│   │   ├── Game.tsx     # Main game component
-│   │   ├── Keyboard.tsx # Keyboard visualization
-│   │   ├── Stats.tsx    # Statistics display
-│   │   └── ErrorBoundary.tsx
-│   ├── config/
-│   │   └── layouts/     # Keyboard layout definitions
-│   ├── utils/           # Utility functions
-│   │   ├── Generator.ts # Text generation
-│   │   ├── SoundManager.ts
-│   │   ├── translations.ts
-│   │   └── ...
-│   ├── types/           # TypeScript type definitions
-│   └── App.tsx          # Main app component
-├── e2e/                 # End-to-end tests
-├── public/              # Static assets
-└── dist/                # Build output
+│   ├── components/      # Trainer, keyboard, stats, daily goal
+│   ├── config/layouts/  # Keyboard layout definitions
+│   ├── guides/          # "How to learn touch typing" guides
+│   ├── hooks/           # Typing engine and settings
+│   ├── phrases/         # Practice sentences per language
+│   ├── translations/    # Interface languages
+│   ├── utils/           # Shared logic
+│   └── words/           # Word lists per language
+├── e2e/                 # Playwright tests
+├── scripts/             # Layout and word list builders
+└── public/              # Static assets
 ```
 
 ### Tech Stack
 
 - **React 19.2** - UI framework
 - **TypeScript 5.9** - Type safety
-- **Vite 7.2** - Build tool and dev server
+- **Next.js 15** - App Router, static pages
 - **Tailwind CSS 4** - Styling
 - **Playwright** - E2E testing
 - **Lucide React** - Icons
@@ -218,10 +210,10 @@ blind-typing-tutor/
 
 ```bash
 # Lint code
-npm run lint
+yarn lint
 
 # Type check
-npm run build
+yarn build
 ```
 
 ## 🤝 Contributing
@@ -246,28 +238,29 @@ Word lists in `src/words/` are built by `scripts/build-word-lists.cjs` from:
 
 - [FrequencyWords](https://github.com/hermitdave/FrequencyWords) by Hermit Dave, based on OpenSubtitles 2018 — **CC BY-SA 4.0**. Lists derived from it are licensed CC BY-SA 4.0 (see each file's header).
 - [Leipzig Corpora Collection](https://wortschatz.uni-leipzig.de/en/download) — **CC BY 4.0**. Used to rank lists for some languages, and to check words and their casing.
+- [Wikipedia](https://dumps.wikimedia.org/) articles — **CC BY-SA 4.0**. Used to rank the Belarusian, Kyrgyz, Armenian, Azerbaijani, Uzbek and Georgian lists, and to check the Macedonian one.
 - [List of Dirty, Naughty, Obscene, and Otherwise Bad Words](https://github.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words) — **CC BY 4.0**, used only to filter words out.
 
 Japanese romaji and Chinese pinyin readings are generated by `scripts/generate-readings.cjs` (kuromoji, wanakana, pinyin-pro) and reviewed by hand.
 
 ## 🙏 Acknowledgments
 
-- Built with [React](https://react.dev/) and [Vite](https://vitejs.dev/)
+- Built with [React](https://react.dev/) and [Next.js](https://nextjs.org/)
 - Icons by [Lucide](https://lucide.dev/)
 - Styling with [Tailwind CSS](https://tailwindcss.com/)
 
 ## 📊 Project Status
 
-![GitHub stars](https://img.shields.io/github/stars/stanislavkhatko/blind-typing-tutor?style=social)
-![GitHub forks](https://img.shields.io/github/forks/stanislavkhatko/blind-typing-tutor?style=social)
-![GitHub issues](https://img.shields.io/github/issues/stanislavkhatko/blind-typing-tutor)
-![GitHub pull requests](https://img.shields.io/github/issues-pr/stanislavkhatko/blind-typing-tutor)
+![GitHub stars](https://img.shields.io/github/stars/stanhatk/blind-typing-tutor?style=social)
+![GitHub forks](https://img.shields.io/github/forks/stanhatk/blind-typing-tutor?style=social)
+![GitHub issues](https://img.shields.io/github/issues/stanhatk/blind-typing-tutor)
+![GitHub pull requests](https://img.shields.io/github/issues-pr/stanhatk/blind-typing-tutor)
 
 ## 🔗 Links
 
 - **Live Demo**: [https://blind-typing-tutor.wordmemo.net/](https://blind-typing-tutor.wordmemo.net/)
-- **Issues**: [GitHub Issues](https://github.com/stanislavkhatko/blind-typing-tutor/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/stanislavkhatko/blind-typing-tutor/discussions)
+- **Issues**: [GitHub Issues](https://github.com/stanhatk/blind-typing-tutor/issues)
+- **Discussions**: [GitHub Discussions](https://github.com/stanhatk/blind-typing-tutor/discussions)
 
 ## 💬 Support
 

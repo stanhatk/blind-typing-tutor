@@ -42,13 +42,20 @@ export type KeyboardLayoutId =
   | 'bn-bd'            // Bengali (InScript)
   | 'fa-ir'            // Persian
   | 'ur-pk'            // Urdu
-  | 'ta-in';            // Tamil 99
+  | 'ta-in'            // Tamil 99
+  | 'be-by'            // Belarusian
+  | 'ky-kg'            // Kyrgyz
+  | 'hy-am'            // Armenian (typewriter)
+  | 'az-az'            // Azerbaijani (Latin)
+  | 'mk-mk'            // Macedonian
+  | 'ka-ge';           // Georgian (QWERTY)
 
 export type LanguageCode =
   | 'en' | 'de' | 'fr' | 'es' | 'pt' | 'it' | 'nl' | 'sv' | 'fi' | 'no' | 'da'
   | 'pl' | 'cs' | 'hu' | 'ro' | 'el' | 'he' | 'ru' | 'uk' | 'tr' | 'ja' | 'ko'
   | 'zh' | 'ar' | 'hi' | 'th' | 'vi' | 'id' | 'ms'
-  | 'ca' | 'hr' | 'sk' | 'sl' | 'lt' | 'lv' | 'et' | 'bg' | 'sr' | 'kk' | 'bn' | 'fa' | 'ur' | 'ta' | 'sw' | 'tl';
+  | 'ca' | 'hr' | 'sk' | 'sl' | 'lt' | 'lv' | 'et' | 'bg' | 'sr' | 'kk' | 'bn' | 'fa' | 'ur' | 'ta' | 'sw' | 'tl'
+  | 'be' | 'ky' | 'hy' | 'az' | 'uz' | 'mk' | 'ka';
 
 /**
  * Defines a single key on the keyboard

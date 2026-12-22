@@ -15,6 +15,9 @@
  *                      Leipzig Corpora Collection sentences (CC BY 4.0,
  *                      https://wortschatz.uni-leipzig.de/en/download), skipping
  *                      sentence-initial words. Made by casing.py.
+ *                      For WIKIPEDIA_COUNTED languages: Wikipedia articles instead
+ *                      (CC BY-SA 4.0), counted the same way, each word at most
+ *                      three times per article and without stub articles.
  *   bad/{code}.txt     LDNOOBW lists (CC BY 4.0), to drop profanity
  *
  * A frequency word is kept when it is typeable on the language's layouts and
@@ -54,6 +57,21 @@ const EXCLUDE = {
     'channel', 'personal', 'track', 'metal', 'show', 'species', 'basketball', 'artist', 'digital', 'system',
     'gas', 'tour', 'online', 'regular'],
   sw: ['of', 'video', 'de', 'studio', 'single', 'data', 'es', 'in', 'and'],
+  // Abbreviations, suffixes split from their word, and image-caption leftovers in Wikipedia text
+  be: ['ст', 'тыс', 'млн', 'млрд', 'км', 'мм', 'см', 'інш', 'міні', 'стст', 'чал', 'дэ', 'фон', 'гг'],
+  ky: ['га', 'км', 'мм', 'см', 'ин', 'нын', 'дан', 'ден', 'м-н', 'млн', 'млрд'],
+  hy: ['թթ', 'կմ', 'մմ', 'մլն', 'դը', 'դե', 'մինի'],
+  az: ['thumb', 'jpg', 'of', 'in', 'the', 'right', 'left', 'de', 'nin', 'nın', 'ın', 'km'],
+  uz: ['thumb', 'jpg', 'of', 'to', 'right', 'de', 'ning', 'ni', 'da', 'ta', 'dan', 'ga', 'gacha', 'lar', 'dagi', 'tasi', 'mm', 'km', 'sh', 'mil', 'mln', 'qad'],
+  // Georgian has no capitals, so names of people and places must be listed here
+  ka: ['მოსკოვში', 'ინდოეთის', 'თურქეთის', 'ფონ', 'სსრ', 'გიორგი', 'ალექსანდრე', 'დავით', 'ჯონ', 'ივანე', 'იოანე', 'ვახტანგ', 'მიხეილ', 'ილია',
+    'კარლ', 'ძვ', 'სხვ', 'დე', 'კმ', 'წწ', 'აშშ', 'აშშ-ის', 'აშშ-ში',
+    'მინი', 'გაეროს', 'საქართველოს', 'საქართველოში', 'საქართველო', 'თბილისის', 'თბილისში', 'რუსეთის', 'რუსეთში',
+    'ევროპის', 'ევროპაში', 'ამერიკის', 'ამერიკაში', 'საფრანგეთის', 'საფრანგეთში', 'ბრიტანეთის', 'გერმანიის', 'გერმანიაში',
+    'რომის', 'რომში', 'იტალიის', 'იტალიაში', 'ესპანეთის', 'ინგლისის', 'პარიზში', 'აფრიკის', 'აფრიკაში',
+    'კავკასიის', 'ოსმალეთის', 'მოსკოვის', 'ქუთაისის', 'იმერეთის', 'კახეთის', 'ქართლის', 'აზიის'],
+  // Subtitle words not suited to practice, and abbreviations
+  mk: ['секс', 'проклетство', 'г-дин', 'г-ѓа', 'д-р', 'др'],
 };
 // Everyday words the profanity lists also match, kept after review
 const ALLOW = {
@@ -68,10 +86,14 @@ const ALLOW = {
 // Languages whose subtitles often drop diacritics: ranked by the news corpus
 // instead, and words rejected when a form with diacritics is far more common
 const CORPUS_RANKED = new Set(['ro', 'sr']);
+// Languages whose corpus counts come from Wikipedia articles, not Leipzig
+const WIKIPEDIA_COUNTED = new Set(['be', 'ky', 'hy', 'az', 'uz', 'mk', 'ka']);
 const stripMarks = (word) => word.normalize('NFD').replace(/\p{M}/gu, '').normalize('NFC');
 // Legacy cedilla letters typed with the comma-below keys (Romanian ş ţ -> ș ț),
 // and one apostrophe character for words that contain one (ім’я, aujourd’hui)
 const fixLetters = (lang, word) => {
+  // Uzbek oʻ and gʻ are letters written with ʻ, not an apostrophe
+  if (lang === 'uz') word = word.replace(/([og])['’‘`ʼ]/gi, '$1ʻ');
   let fixed = word.replace(/['ʼ]/g, '’');
   // Persian is written with ی and ک, not the Arabic ي and ك often found in subtitles
   if (lang === 'fa') fixed = fixed.replace(/ي/g, 'ی').replace(/ك/g, 'ک');
@@ -150,6 +172,8 @@ async function main() {
       if (length < 2 || length > 15) return 'length';
       if (bad.has(lower(word)) && !ALLOW[lang]?.includes(lower(word))) return 'profanity';
       if (!typeable(word)) return 'untypeable';
+      // Belarusian words start with ў only after a vowel; the у- form is the headword
+      if (lang === 'be' && word.startsWith('ў')) return 'variant';
       if (missingDiacritics(lower(word))) return 'diacritics';
       return null;
     };
@@ -204,14 +228,16 @@ async function main() {
 
 function writeWordList(lang, words, source) {
   const name = new Intl.DisplayNames(['en'], { type: 'language' }).of(lang);
+  const corpus = WIKIPEDIA_COUNTED.has(lang)
+    ? { name: 'Wikipedia articles', license: 'CC BY-SA 4.0' }
+    : { name: 'the Leipzig Corpora\n * Collection', license: 'CC BY 4.0' };
   const header = {
     subtitles: ` * Built by scripts/build-word-lists.cjs from FrequencyWords (Hermit Dave,
- * OpenSubtitles 2018, CC BY-SA 4.0), checked against the Leipzig Corpora
- * Collection (CC BY 4.0), plus hand-curated words.
+ * OpenSubtitles 2018, CC BY-SA 4.0), checked against ${corpus.name} (${corpus.license}), plus hand-curated words.
  * This list is licensed CC BY-SA 4.0.`,
-    corpus: ` * Built by scripts/build-word-lists.cjs from the Leipzig Corpora Collection
- * (CC BY 4.0), plus hand-curated words.
- * This list is licensed CC BY 4.0.`,
+    corpus: ` * Built by scripts/build-word-lists.cjs from ${corpus.name}
+ * (${corpus.license}), plus hand-curated words.
+ * This list is licensed ${corpus.license}.`,
     curated: ` * Hand-curated; deduplicated by scripts/build-word-lists.cjs.`,
   }[source];
   const lines = [];

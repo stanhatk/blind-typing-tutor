@@ -118,14 +118,21 @@ export async function SEOContent({
       </h1>
       <p className="mb-4">{t.articleIntro}</p>
       <figure className="mb-6">
-        <Image
-          src="/screenshot-light.png"
-          alt={t.articleFeatureKeyboard}
-          width={2400}
-          height={1262}
-          sizes="(max-width: 768px) 100vw, 768px"
-          className="w-full h-auto rounded-lg border border-gray-200 dark:border-gray-700"
-        />
+        {/* One per theme; the hidden one is lazy, so it is never downloaded */}
+        {(["light", "dark"] as const).map((theme) => (
+          <Image
+            key={theme}
+            data-testid={`screenshot-${theme}`}
+            src={`/screenshot-${theme}.png`}
+            alt={t.articleFeatureKeyboard}
+            width={2400}
+            height={1262}
+            sizes="(max-width: 768px) 100vw, 768px"
+            className={`w-full h-auto rounded-lg border border-gray-200 dark:border-gray-700 ${
+              theme === "light" ? "dark:hidden" : "hidden dark:block"
+            }`}
+          />
+        ))}
         <figcaption className="mt-2 text-sm text-center">
           {t.articleFeatureKeyboard}
         </figcaption>

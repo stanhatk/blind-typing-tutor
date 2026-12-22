@@ -56,6 +56,7 @@ const LANGUAGE_TAGS: Record<InterfaceLanguage, string> = {
   vi: "vi",
   id: "id",
   ms: "ms",
+  kk: "kk",
 };
 
 /**

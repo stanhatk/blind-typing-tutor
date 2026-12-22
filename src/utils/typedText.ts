@@ -1,7 +1,7 @@
 import { hangulToJamo, isHangul, isUnfinishedSyllable } from './hangul';
 
 // Typographic and typewriter apostrophes are typed with the same key
-export const APOSTROPHES = ["'", '’', '‘', 'ʼ'];
+export const APOSTROPHES = ["'", '’', '‘', 'ʼ', 'ʻ'];
 
 export function charsMatch(typed: string, expected: string): boolean {
   return typed === expected || (APOSTROPHES.includes(typed) && APOSTROPHES.includes(expected));

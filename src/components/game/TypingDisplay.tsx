@@ -9,13 +9,32 @@ interface TypingDisplayProps {
   input: string;
   inputValue: string; // Raw input value, including an in-progress dead key/IME composition
   handleInput: (e: React.ChangeEvent<HTMLInputElement>) => void;
-  handleKeyDown: (e: React.KeyboardEvent<HTMLInputElement>) => void;
+  handleKeyDown: (e: KeyboardEvent) => void;
   handleCompositionStart: () => void;
   handleCompositionEnd: (e: React.CompositionEvent<HTMLInputElement>) => void;
   inputRef: React.RefObject<HTMLInputElement | null>;
   language: string; // Practice language, for lang/dir of the text
   dir: "rtl" | "ltr";
   ariaLabel: string;
+}
+
+/**
+ * Whether a key pressed outside the input should start typing: a character
+ * key, while the trainer is on screen and no other control needs the key.
+ */
+function shouldCaptureKey(e: KeyboardEvent, display: HTMLElement | null): boolean {
+  if (e.defaultPrevented || e.metaKey || (e.ctrlKey && !e.altKey)) return false;
+  if (e.key.length !== 1 && e.key !== "Dead" && e.key !== "Process") return false;
+  if (!display || document.querySelector("dialog[open]")) return false;
+
+  const active = document.activeElement;
+  if (active instanceof HTMLElement && active !== document.body) {
+    if (active.isContentEditable) return false;
+    if (active.matches("input, textarea, select, iframe")) return false;
+    if (e.key === " ") return false; // Presses the focused button
+  }
+  const { top, bottom } = display.getBoundingClientRect();
+  return bottom > 0 && top < window.innerHeight;
 }
 
 /**
@@ -67,13 +86,42 @@ export const TypingDisplay: React.FC<TypingDisplayProps> = ({
   // Auto-scroll to current typing position
   useEffect(() => {
     if (currentCharRef.current && textDisplayRef.current) {
-      currentCharRef.current.scrollIntoView({
+      // Scroll the text box only: scrollIntoView would also move the page
+      const box = textDisplayRef.current;
+      const boxRect = box.getBoundingClientRect();
+      const charRect = currentCharRef.current.getBoundingClientRect();
+      box.scrollTo({
         behavior: "smooth",
-        block: "center",
-        inline: "nearest",
+        top: box.scrollTop + charRect.top - boxRect.top - (box.clientHeight - charRect.height) / 2,
       });
     }
   }, [input.length, text]);
+
+  // Ready to type on load. The input is at the top of the page, so focusing
+  // must never scroll to it.
+  useEffect(() => {
+    inputRef.current?.focus({ preventScroll: true });
+  }, [inputRef]);
+
+  // Typing works without clicking the text first. The key is handled here
+  // because its keydown started outside the input; the browser then types the
+  // character into the input that has just received focus.
+  // Attached once: the keyboard highlight re-renders this component during the
+  // same keydown, and a listener replaced at that moment would miss the key.
+  const handleKeyDownRef = useRef(handleKeyDown);
+  useEffect(() => {
+    handleKeyDownRef.current = handleKeyDown;
+  }, [handleKeyDown]);
+  useEffect(() => {
+    const captureKey = (e: KeyboardEvent) => {
+      if (document.activeElement === inputRef.current) return;
+      if (!shouldCaptureKey(e, textDisplayRef.current)) return;
+      inputRef.current?.focus({ preventScroll: true });
+      handleKeyDownRef.current(e);
+    };
+    window.addEventListener("keydown", captureKey);
+    return () => window.removeEventListener("keydown", captureKey);
+  }, [inputRef]);
 
   return (
     <div className="w-full max-w-4xl bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm rounded-lg shadow-xl p-8 mb-8 transition-colors">
@@ -118,7 +166,7 @@ export const TypingDisplay: React.FC<TypingDisplayProps> = ({
         type="text"
         value={inputValue}
         onChange={handleInput}
-        onKeyDown={handleKeyDown}
+        onKeyDown={(e) => handleKeyDown(e.nativeEvent)}
         onCompositionStart={handleCompositionStart}
         onCompositionEnd={handleCompositionEnd}
         // Keep mobile keyboards from changing what was typed
@@ -129,8 +177,6 @@ export const TypingDisplay: React.FC<TypingDisplayProps> = ({
         // Hidden but not zero-width: Chrome drops text before a dead-key/IME
         // composition when the input has no content width
         className="absolute opacity-0 top-0 left-0 w-full h-px p-0 border-0 text-base pointer-events-none"
-        autoFocus
-        onBlur={() => inputRef.current?.focus()}
       />
     </div>
   );

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useRef } from "react";
 import { type Language } from "../utils/Generator";
 import type { Complexity } from "../utils/complexity";
 import { getPracticeTextDirection } from "../utils/textDirection";
@@ -8,6 +8,7 @@ import type { KeyboardLayoutId } from "../types/keyboard";
 import { getLayout } from "../config/layouts";
 import { Keyboard } from "./Keyboard";
 import { Stats } from "./Stats";
+import { DailyGoal } from "./game/DailyGoal";
 import { useTypingEngine } from "../hooks/useTypingEngine";
 import { TypingDisplay } from "./game/TypingDisplay";
 import { GameControls } from "./game/GameControls";
@@ -81,6 +82,7 @@ export const Game: React.FC<GameProps> = ({
     wpm,
     accuracy,
     errors,
+    progress,
     lastPressedKey,
     upcomingText,
     pendingText,
@@ -100,6 +102,11 @@ export const Game: React.FC<GameProps> = ({
   const currentLayout = useMemo(() => getLayout(layoutId), [layoutId]);
   const shouldShowHints = currentLayout.language !== learningLanguage;
 
+  // After using a trainer control with the mouse, typing continues right away.
+  // Keyboard users keep their place, so they can move between controls.
+  const usedPointerRef = useRef(false);
+  const focusInput = () => inputRef.current?.focus({ preventScroll: true });
+
   if (isCustomSetup) {
     return (
       <CustomSetup
@@ -116,6 +123,20 @@ export const Game: React.FC<GameProps> = ({
     <div
       className={`flex flex-col items-center bg-transparent p-4 ${!showKeyboard ? "pb-24" : ""
         }`}
+      onPointerDown={() => {
+        usedPointerRef.current = true;
+      }}
+      onKeyDown={() => {
+        usedPointerRef.current = false;
+      }}
+      onClick={(e) => {
+        const target = e.target as HTMLElement;
+        // Selecting text or opening a list or link needs its own focus
+        if (e.detail > 0 && !target.closest("select, a") && !window.getSelection()?.toString()) focusInput();
+      }}
+      onChange={(e) => {
+        if (usedPointerRef.current && e.target instanceof HTMLSelectElement) focusInput();
+      }}
     >
       <Stats
         wpm={wpm}
@@ -123,6 +144,8 @@ export const Game: React.FC<GameProps> = ({
         errors={errors}
         translations={gameTranslations}
       />
+
+      <DailyGoal progress={progress} translations={gameTranslations} />
 
       <GameControls
         mode={mode}

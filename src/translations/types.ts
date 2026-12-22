@@ -29,7 +29,8 @@ export type InterfaceLanguage =
   | "th"
   | "vi"
   | "id"
-  | "ms";
+  | "ms"
+  | "kk";
 
 // Base translation keys type - ensures all keys are present
 export type TranslationKeys = {
@@ -61,7 +62,18 @@ export type TranslationKeys = {
   support: string;
   supportTitle: string;
   reportIssue: string;
-  reportIssueTitle: string;
+  reportIssueTitle: string; // GitHub link, offered when a report cannot be sent
+  reportMessageLabel: string;
+  reportContactLabel: string;
+  reportDetailsLabel: string;
+  reportSend: string;
+  reportSent: string;
+  reportFailed: string;
+  goalToday: string;
+  goalProgress: string; // {done} and {goal} are minutes
+  goalStreak: string;
+  goalBestSpeed: string;
+  goalReached: string;
   privacyAndContact: string;
   typingInputLabel: string; // Accessible name of the hidden typing input
   close: string;

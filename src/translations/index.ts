@@ -32,6 +32,7 @@ import { translations as thTranslations } from "./th";
 import { translations as viTranslations } from "./vi";
 import { translations as idTranslations } from "./id";
 import { translations as msTranslations } from "./ms";
+import { translations as kkTranslations } from "./kk";
 
 import type { Translations } from "./types";
 // Combine all translations - TypeScript will ensure all languages are present
@@ -65,6 +66,7 @@ export const translations: Translations = {
   vi: viTranslations,
   id: idTranslations,
   ms: msTranslations,
+  kk: kkTranslations,
 };
 
 

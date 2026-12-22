@@ -61,6 +61,13 @@ const PHRASE_LOADERS: Partial<Record<LanguageCode, () => Promise<Partial<Languag
   kk: () => import('../phrases/phrases_kk'),
   sw: () => import('../phrases/phrases_sw'),
   tl: () => import('../phrases/phrases_tl'),
+  be: () => import('../phrases/phrases_be'),
+  ky: () => import('../phrases/phrases_ky'),
+  hy: () => import('../phrases/phrases_hy'),
+  az: () => import('../phrases/phrases_az'),
+  uz: () => import('../phrases/phrases_uz'),
+  mk: () => import('../phrases/phrases_mk'),
+  ka: () => import('../phrases/phrases_ka'),
   bn: () => import('../phrases/phrases_bn'),
   fa: () => import('../phrases/phrases_fa'),
   ur: () => import('../phrases/phrases_ur'),
@@ -125,6 +132,13 @@ const LOADERS: Record<LanguageCode, () => Promise<LanguageContent>> = {
   ta: () => words(import('./words_ta')),
   sw: () => words(import('./words_sw')),
   tl: () => words(import('./words_tl')),
+  be: () => words(import('./words_be')),
+  ky: () => words(import('./words_ky')),
+  hy: () => words(import('./words_hy')),
+  az: () => words(import('./words_az')),
+  uz: () => words(import('./words_uz')),
+  mk: () => words(import('./words_mk')),
+  ka: () => words(import('./words_ka')),
 };
 
 /**
