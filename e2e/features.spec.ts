@@ -268,3 +268,22 @@ test.describe("Daily goal", () => {
     expect(await goalEvents()).toBe(1);
   });
 });
+
+test.describe("Wordmemo link", () => {
+  const flashcards = "https://flashcards.wordmemo.net/app/catalog?utm_source=blind_typing_tutor";
+  for (const [lang, href, label] of [
+    ["en", flashcards, "Learn words with flashcards"],
+    ["uk", flashcards, "Вчіть слова з флешкартками"],
+    ["de", flashcards, "Wörter mit Karteikarten lernen"],
+    ["zh", flashcards, "用单词卡学习词汇"],
+    ["ru", "https://www.wordmemo.net/ru/blind-typing-tutor?utm_source=blind_typing_tutor", "wordmemo.net"],
+    ["pl", "https://www.wordmemo.net/en/blind-typing-tutor?utm_source=blind_typing_tutor", "wordmemo.net"],
+  ]) {
+    test(`${lang} link goes to the right place`, async ({ page }) => {
+      await page.goto(`/${lang}/${lang}/words`);
+      const link = page.getByTestId("wordmemo-link");
+      await expect(link).toHaveText(label);
+      expect((await link.getAttribute("href"))?.startsWith(href)).toBe(true);
+    });
+  }
+});

@@ -113,6 +113,7 @@ export function AppContent({ params }: AppContentProps) {
           onToggleColors={() => settings.setShowColors((v) => !v)}
           onToggleCorrection={() => settings.setCorrectionMode((v) => !v)}
           onToggleSound={() => settings.setSoundEnabled((v) => !v)}
+          interfaceLanguage={settings.interfaceLanguage}
           translations={t}
           availableLayouts={availableLayouts}
           learningLanguageOptions={LEARNING_LANGUAGE_OPTIONS}

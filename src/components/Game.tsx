@@ -16,6 +16,7 @@ import { BottomControls } from "./game/BottomControls";
 import { CustomSetup } from "./game/CustomSetup";
 import type { LanguageCode } from "../types/keyboard";
 import type { TranslationKeys } from "../translations";
+import { getWordmemoLink } from "../config/wordmemoLink";
 
 interface GameProps {
   mode: "practice" | "beginner" | "custom";
@@ -39,6 +40,7 @@ interface GameProps {
   onToggleColors: () => void;
   onToggleCorrection: () => void;
   onToggleSound: () => void;
+  interfaceLanguage: LanguageCode;
   translations: TranslationKeys;
   availableLayouts: Array<{ id: KeyboardLayoutId; name: string; flag: string }>;
   learningLanguageOptions: Array<{
@@ -70,10 +72,12 @@ export const Game: React.FC<GameProps> = ({
   onToggleColors,
   onToggleCorrection,
   onToggleSound,
+  interfaceLanguage,
   translations: gameTranslations,
   availableLayouts,
   learningLanguageOptions,
 }) => {
+  const wordmemoLink = getWordmemoLink(interfaceLanguage);
   const {
     text,
     hints,
@@ -209,22 +213,20 @@ export const Game: React.FC<GameProps> = ({
           <div className="mt-6 flex justify-center">
             <a
               data-testid="wordmemo-link"
-              href="https://wordmemo.net/en/blind-typing-tutor"
+              href={wordmemoLink.href}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg cursor-pointer transition-colors group"
-              title="WordMemo - Language Learning Platform"
-              aria-label="WordMemo - Language Learning Platform"
             >
               <img
                 src="/wordmemo-logo.svg"
-                alt="WordMemo"
+                alt=""
                 className="h-5 w-5 transition-transform group-hover:scale-105"
                 width="20"
                 height="20"
               />
               <span className="font-medium text-sm text-gray-700 dark:text-gray-300">
-                wordmemo.net
+                {wordmemoLink.label}
               </span>
             </a>
           </div>
