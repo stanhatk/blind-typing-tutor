@@ -56,6 +56,7 @@ Root `/` redirects to `/{browser-lang}/{browser-lang}/words`.
 | `src/utils/progress.ts` | Daily goal: minutes today, days in a row, best speed (localStorage only) |
 | `src/guides/index.ts` | "How to learn touch typing" guides (de, ru, en, uk, zh), one per interface language |
 | `src/components/ReportDialog.tsx`, `app/api/report/route.ts` | Problem report form and the endpoint that forwards it to Telegram |
+| `scripts/build-icons.cjs` | Builds the logo, favicons and app icons in `public/`; same drawing as `src/components/layout/Logo.tsx` |
 | `src/types/keyboard.ts` | `KeyboardLayoutId`, `LanguageCode` types |
 
 ### State management

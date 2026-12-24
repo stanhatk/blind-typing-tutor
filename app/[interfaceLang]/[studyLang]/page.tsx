@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       url,
       type: "article",
       locale: guide.interfaceLang,
-      images: ["/og-image.png"],
+      images: ["/og-image.png?v=2"],
     },
   };
 }

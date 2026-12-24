@@ -41,14 +41,14 @@ export const rootMetadata: Metadata = {
     title: "Touch Typing Trainer | Blind Typing Practice Online",
     description:
       "Master touch typing with our free online blind typing tutor. Practice on 40+ keyboard layouts with real-time WPM tracking, accuracy stats, and visual keyboard. Learn typing without looking at the keyboard.",
-    images: ["/og-image.png"],
+    images: ["/og-image.png?v=2"],
   },
   twitter: {
     card: "summary_large_image",
     title: "Touch Typing Trainer | Blind Typing Practice Online",
     description:
       "Master touch typing with our free online blind typing tutor. Practice on 40+ keyboard layouts with real-time WPM tracking, accuracy stats, and visual keyboard. Learn typing without looking at the keyboard.",
-    images: ["/og-image.png"],
+    images: ["/og-image.png?v=2"],
   },
 };
 
@@ -97,25 +97,27 @@ export function RootDocument({ interfaceLang, children }: RootDocumentProps) {
             `,
           }}
         />
-        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        {/* Icons are cached for a year: raise ?v= here, in manifest.json and for
+            og-image.png whenever the drawings change */}
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
         <link
           rel="icon"
           type="image/png"
           sizes="32x32"
-          href="/favicon-32x32.png"
+          href="/favicon-32x32.png?v=2"
         />
         <link
           rel="icon"
           type="image/png"
           sizes="16x16"
-          href="/favicon-16x16.png"
+          href="/favicon-16x16.png?v=2"
         />
         <link
           rel="apple-touch-icon"
           sizes="180x180"
-          href="/apple-touch-icon.png"
+          href="/apple-touch-icon.png?v=2"
         />
-        <link rel="manifest" href="/manifest.json" />
+        <link rel="manifest" href="/manifest.json?v=2" />
         <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
         {showAdsense && ADSENSE_CLIENT_ID !== "ca-pub-XXXXXXXXXX" ? (
           <script

@@ -14,7 +14,7 @@ import { isIndexablePage } from "../config/seo";
 
 const DEFAULT_TITLE = "Blind Typing Tutor - Master Touch Typing Online";
 const DEFAULT_DESCRIPTION = "Master touch typing with our free online blind typing tutor.";
-const OG_IMAGE = "/og-image.png";
+const OG_IMAGE = "/og-image.png?v=2";
 
 /**
  * Keep the high-value blind-typing phrase and append the practice mode
