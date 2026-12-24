@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { KeyboardIcon } from "lucide-react";
+import { Logo } from "./Logo";
 
 export function NotFoundContent() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800 px-4">
       <div className="max-w-md w-full text-center">
         <div className="mb-8">
-          <KeyboardIcon className="w-20 h-20 mx-auto text-indigo-600 dark:text-indigo-400 mb-4" />
+          <Logo className="w-20 h-20 mx-auto mb-4" />
           <h1 className="text-6xl font-bold text-gray-900 dark:text-white mb-2">
             404
           </h1>

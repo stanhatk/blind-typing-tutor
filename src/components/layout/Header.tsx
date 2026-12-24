@@ -2,7 +2,6 @@
 
 import React from "react";
 import {
-  Keyboard as KeyboardIcon,
   Coffee,
   Languages,
   ChevronDown,
@@ -10,6 +9,7 @@ import {
   Sun,
   Info,
 } from "lucide-react";
+import { Logo } from "./Logo";
 import type { InterfaceLanguage } from "../../translations";
 import type { ContentType } from "../../utils/url";
 import { ReportDialog, type ReportLabels } from "../ReportDialog";
@@ -60,7 +60,7 @@ export const Header: React.FC<HeaderProps> = ({
             data-testid="app-title"
             className="text-xl font-bold text-gray-900 dark:text-white whitespace-nowrap transition-colors flex items-center gap-2 font-mono"
           >
-            <KeyboardIcon className="w-6 h-6 text-indigo-600 dark:text-indigo-400" />
+            <Logo className="w-8 h-8 shrink-0" />
             {title}
           </div>
 
