@@ -9,37 +9,37 @@
   "orientation": "any",
   "icons": [
     {
-      "src": "/favicon-16x16.png",
+      "src": "/favicon-16x16.png?v=2",
       "sizes": "16x16",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/favicon-32x32.png",
+      "src": "/favicon-32x32.png?v=2",
       "sizes": "32x32",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/apple-touch-icon.png",
+      "src": "/apple-touch-icon.png?v=2",
       "sizes": "180x180",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/android-chrome-192x192.png",
+      "src": "/android-chrome-192x192.png?v=2",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/android-chrome-512x512.png",
+      "src": "/android-chrome-512x512.png?v=2",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/maskable-icon-512x512.png",
+      "src": "/maskable-icon-512x512.png?v=2",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -52,7 +52,7 @@
   "prefer_related_applications": false,
   "screenshots": [
     {
-      "src": "/og-image.png",
+      "src": "/og-image.png?v=2",
       "sizes": "1200x630",
       "type": "image/png",
       "form_factor": "wide",
@@ -65,7 +65,7 @@
       "short_name": "Type",
       "description": "Start a typing practice session",
       "url": "/",
-      "icons": [{ "src": "/favicon-32x32.png", "sizes": "32x32" }]
+      "icons": [{ "src": "/favicon-32x32.png?v=2", "sizes": "32x32" }]
     }
   ]
 }
