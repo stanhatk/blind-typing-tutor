@@ -287,3 +287,30 @@ test.describe("Wordmemo link", () => {
     });
   }
 });
+
+test.describe("English lessons link", () => {
+  for (const [path, href] of [
+    ["/uk/en/words", /^https:\/\/a2zlanguage\.com\/uk\/\?utm_source=blind_typing_tutor.*#demo$/],
+    ["/de/en/words", /^https:\/\/a2zlanguage\.com\/book-demo\/\?utm_source=blind_typing_tutor/],
+  ] as const) {
+    test(`shown on ${path}, and a click is tracked once`, async ({ page, context }) => {
+      await context.route("https://a2zlanguage.com/**", (route) => route.fulfill({ body: "" }));
+      await page.goto(path);
+      const link = page.getByTestId("english-lessons-link");
+      await expect(link).toHaveAttribute("href", href);
+      await link.click();
+      const clicks = await page.evaluate(
+        () => (window.dataLayer ?? []).filter((entry) => (entry as IArguments)[1] === "english_lessons_click").length,
+      );
+      expect(clicks).toBe(1);
+    });
+  }
+
+  for (const path of ["/en/en/words", "/uk/uk/words"]) {
+    test(`hidden on ${path}`, async ({ page }) => {
+      await page.goto(path);
+      await expect(page.getByTestId("wordmemo-link")).toBeVisible();
+      await expect(page.getByTestId("english-lessons-link")).toHaveCount(0);
+    });
+  }
+});

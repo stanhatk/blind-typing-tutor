@@ -61,6 +61,18 @@ export const trackSettingsChange = (settingName: string, value: string | boolean
   }
 };
 
+/**
+ * Click on the A2Z Language (partner English lessons) link
+ */
+export const trackEnglishLessonsClick = (interfaceLanguage: string) => {
+  if (typeof window !== "undefined" && window.gtag) {
+    window.gtag("event", "english_lessons_click", {
+      interface_lang: interfaceLanguage,
+      placement: "below_keyboard",
+    });
+  }
+};
+
 // What is being practiced, sent with practice events (no typed text)
 export interface PracticeContext {
   studyLang: string;
