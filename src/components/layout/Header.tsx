@@ -53,15 +53,17 @@ export const Header: React.FC<HeaderProps> = ({
 }) => {
   return (
     <>
-      <header className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md shadow-sm px-6 py-4 flex justify-between items-center fixed w-full top-0 z-50 transition-colors duration-300">
-        <div className="flex items-center gap-2">
+      <header className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md shadow-sm px-3 sm:px-6 py-4 flex justify-between items-center gap-1 sm:gap-3 fixed w-full top-0 z-50 transition-colors duration-300">
+        {/* Phones show the logo without the name, which is too long in most
+            languages; from sm up the name is cut off if it does not fit */}
+        <div className="flex items-center gap-1 sm:gap-2 max-sm:shrink-0 min-w-0">
           {/* Brand, not the page heading: the article below the trainer has the H1 */}
           <div
             data-testid="app-title"
-            className="text-xl font-bold text-gray-900 dark:text-white whitespace-nowrap transition-colors flex items-center gap-2 font-mono"
+            className="min-w-0 text-xl font-bold text-gray-900 dark:text-white whitespace-nowrap transition-colors flex items-center gap-2 font-mono"
           >
             <Logo className="w-8 h-8 shrink-0" />
-            {title}
+            <span className="truncate max-sm:sr-only">{title}</span>
           </div>
 
           <a
@@ -75,7 +77,7 @@ export const Header: React.FC<HeaderProps> = ({
           <ReportDialog labels={reportLabels} variant="icon" />
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-1 sm:gap-3 min-w-0 sm:shrink-0">
           <a
             data-testid="support-link"
             href="https://buymeacoffee.com/stanislavkhatko"
@@ -89,8 +91,8 @@ export const Header: React.FC<HeaderProps> = ({
             <span className="hidden sm:inline">{support}</span>
           </a>
 
-          <div className="relative group">
-            <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-gray-700 dark:text-gray-300">
+          <div className="relative group min-w-0">
+            <div className="pointer-events-none absolute inset-y-0 left-0 hidden sm:flex items-center pl-3 text-gray-700 dark:text-gray-300">
               <Languages size={18} />
             </div>
             <select
@@ -99,7 +101,7 @@ export const Header: React.FC<HeaderProps> = ({
               onChange={(e) =>
                 setInterfaceLanguage(e.target.value as InterfaceLanguage)
               }
-              className="appearance-none bg-gray-100 dark:bg-gray-700 border-none text-gray-900 dark:text-white py-1.5 pl-10 pr-8 rounded-lg cursor-pointer focus:ring-2 focus:ring-indigo-500 focus:outline-none text-sm font-medium transition-colors"
+              className="w-full truncate appearance-none bg-gray-100 dark:bg-gray-700 border-none text-gray-900 dark:text-white py-1.5 pl-10 pr-8 max-sm:pl-3! max-sm:pr-6! rounded-lg cursor-pointer focus:ring-2 focus:ring-indigo-500 focus:outline-none text-sm font-medium transition-colors"
               title={interfaceLanguageLabel}
               aria-label={interfaceLanguageLabel}
             >
