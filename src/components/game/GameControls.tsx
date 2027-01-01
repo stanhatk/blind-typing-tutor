@@ -34,7 +34,7 @@ export const GameControls: React.FC<GameControlsProps> = ({
   translations,
 }) => {
   return (
-    <div className="w-full max-w-4xl mb-4 flex gap-3 justify-center items-center">
+    <div className="w-full max-w-4xl mb-4 flex flex-wrap gap-3 justify-center items-center">
       <div className="relative group">
         <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-gray-700 dark:text-gray-300">
           <Gamepad2 size={18} />

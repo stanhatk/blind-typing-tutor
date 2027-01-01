@@ -109,7 +109,7 @@ export async function SEOContent({
   return (
     <article
       id="about"
-      className="max-w-3xl mx-auto px-4 py-12 scroll-mt-20 leading-relaxed text-gray-700 dark:text-gray-300"
+      className="max-w-3xl mx-auto px-4 py-12 scroll-mt-20 wrap-break-word max-sm:hyphens-auto leading-relaxed text-gray-700 dark:text-gray-300"
     >
       <h1 className="text-2xl font-bold mb-4 text-gray-900 dark:text-gray-100">
         {((learningMode === "phrases" && t.articlePhrasesH1) || t.articleH1)
@@ -170,7 +170,7 @@ export async function SEOContent({
       </ul>
 
       <h2 className={h2}>{t.factsHeading}</h2>
-      <dl className="grid grid-cols-[max-content_1fr] gap-x-6 gap-y-2 mb-2">
+      <dl className="grid grid-cols-[fit-content(50%)_minmax(0,1fr)] sm:grid-cols-[max-content_1fr] gap-x-4 sm:gap-x-6 gap-y-2 mb-2">
         {layout && (
           <>
             <dt className="font-medium">{t.factLayout}</dt>
