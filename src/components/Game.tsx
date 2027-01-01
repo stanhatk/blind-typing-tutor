@@ -17,6 +17,8 @@ import { CustomSetup } from "./game/CustomSetup";
 import type { LanguageCode } from "../types/keyboard";
 import type { TranslationKeys } from "../translations";
 import { getWordmemoLink } from "../config/wordmemoLink";
+import { getEnglishLessonsLink } from "../config/englishLessonsLink";
+import { trackEnglishLessonsClick } from "../utils/analytics";
 
 interface GameProps {
   mode: "practice" | "beginner" | "custom";
@@ -78,6 +80,7 @@ export const Game: React.FC<GameProps> = ({
   learningLanguageOptions,
 }) => {
   const wordmemoLink = getWordmemoLink(interfaceLanguage);
+  const englishLessonsLink = getEnglishLessonsLink(interfaceLanguage, learningLanguage);
   const {
     text,
     hints,
@@ -210,7 +213,7 @@ export const Game: React.FC<GameProps> = ({
             practiceLanguage={language}
             practiceLayoutId={practiceLayoutId}
           />
-          <div className="mt-6 flex justify-center">
+          <div className="mt-6 flex flex-col items-center justify-center gap-2 sm:flex-row sm:gap-6">
             <a
               data-testid="wordmemo-link"
               href={wordmemoLink.href}
@@ -229,6 +232,30 @@ export const Game: React.FC<GameProps> = ({
                 {wordmemoLink.label}
               </span>
             </a>
+            {englishLessonsLink && (
+              <a
+                data-testid="english-lessons-link"
+                href={englishLessonsLink.href}
+                target="_blank"
+                rel="nofollow noopener"
+                onClick={() => trackEnglishLessonsClick(interfaceLanguage)}
+                className="flex items-center gap-2 px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg cursor-pointer transition-colors group"
+              >
+                <img
+                  src="/a2z-logo.svg"
+                  alt=""
+                  className="h-7 w-7 transition-transform group-hover:scale-105"
+                  width="28"
+                  height="28"
+                />
+                <span className="flex flex-col text-start">
+                  <span className="font-medium text-sm text-gray-700 dark:text-gray-300">
+                    {englishLessonsLink.title}
+                  </span>
+                  <span className="text-xs text-gray-600 dark:text-gray-400">{englishLessonsLink.note}</span>
+                </span>
+              </a>
+            )}
           </div>
         </>
       )}

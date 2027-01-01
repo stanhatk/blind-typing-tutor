@@ -47,6 +47,7 @@ Root `/` redirects to `/{browser-lang}/{browser-lang}/words`.
 | `src/components/Keyboard.tsx` | Virtual keyboard display |
 | `src/hooks/useAppSettings.ts` | All app state + localStorage + URL sync |
 | `src/config/constants.ts` | Language/layout options, validation |
+| `src/config/englishLessonsLink.ts` | A2Z Language (partner school) link below the keyboard; only for English practice in a non-English interface |
 | `src/config/layouts/` | 47 keyboard layout definitions; new ones are converted from Microsoft KLC files with `scripts/klc-to-layout.cjs` |
 | `src/translations/` | 30 language files + `types.ts` + `index.ts` |
 | `src/words/` | Word lists per language, built by `scripts/build-word-lists.cjs`; `index.ts` loads one language on demand |
