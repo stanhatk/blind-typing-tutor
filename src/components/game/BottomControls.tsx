@@ -75,7 +75,11 @@ export const BottomControls: React.FC<BottomControlsProps> = ({
         </div>
       )}
 
-      <div className="absolute top-0 right-0 flex gap-2 mb-2 z-10">
+      {/* Own row until the screen is wide enough to fit beside the layout menu */}
+      <div
+        data-testid="keyboard-controls"
+        className="mb-4 flex justify-center gap-2 md:absolute md:top-0 md:right-0 md:mb-2 md:z-10"
+      >
         <button
           data-testid="keyboard-toggle-button"
           onClick={onToggleKeyboard}
